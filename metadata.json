@@ -1,0 +1,6 @@
+{
+  "name": "EcoSort AI",
+  "description": "Intelligent Waste Classification & Sustainability Platform powered by AI and Computer Vision.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["AI Object Detection", "Environmental Impact Analysis", "Waste Management Education"]
+}

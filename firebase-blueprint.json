@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "WasteScan": {
+      "title": "Waste Scan result",
+      "description": "Details of a waste item scanned by the user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "classification": {
+          "type": "object",
+          "properties": {
+            "predictedClass": { "type": "string" },
+            "confidence": { "type": "number" },
+            "description": { "type": "string" }
+          },
+          "required": ["predictedClass", "confidence"]
+        },
+        "impact": {
+          "type": "object",
+          "properties": {
+            "soil": { "type": "string" },
+            "water": { "type": "string" },
+            "air": { "type": "string" },
+            "decompositionTime": { "type": "string" },
+            "threatLevel": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] }
+          }
+        },
+        "healthRisks": { "type": "string" },
+        "disposalGuidance": {
+          "type": "object",
+          "properties": {
+            "disposal": { "type": "array", "items": { "type": "string" } },
+            "recycling": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      },
+      "required": ["userId", "imageUrl", "timestamp", "classification"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Eco-score and stats for the user",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "ecoScore": { "type": "number" },
+        "itemsScanned": { "type": "number" },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "ecoScore", "itemsScanned"]
+    }
+  },
+  "firestore": {
+    "scans": {
+      "schema": "WasteScan",
+      "description": "Collection of all waste scans"
+    },
+    "users": {
+      "schema": "UserProfile",
+      "description": "Collection of user profiles"
+    }
+  }
+}
